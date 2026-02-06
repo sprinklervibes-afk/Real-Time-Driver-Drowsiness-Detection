@@ -32,9 +32,9 @@ def calculate_ratio(coords):
 def draw_styled_box(frame, coords, color, label, padding=15):
     """Draws a larger bounding box with dynamic text."""
     x, y, w, h = cv2.boundingRect(coords)
-    # Apply padding to make the box bigger
+    
     cv2.rectangle(frame, (x - padding, y - padding), (x + w + padding, y + h + padding), color, 2)
-    # Draw label text just above the padded box
+    
     cv2.putText(frame, label, (x - padding, y - padding - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
 
 cap = cv2.VideoCapture(0)
@@ -71,12 +71,12 @@ while cap.isOpened():
         mouth_status = "YAWNING" if mar > MAR_THRESHOLD else "NORMAL"
         mouth_color = (0, 0, 255) if mouth_status == "YAWNING" else (0, 255, 0)
 
-        # 7. Draw the Bigger Boxes
+       
         draw_styled_box(frame, l_eye_coords, eye_color, eye_status, padding=15)
         draw_styled_box(frame, r_eye_coords, eye_color, eye_status, padding=15)
         draw_styled_box(frame, m_coords, mouth_color, mouth_status, padding=20)
 
-        # 8. Alert Logic
+        #  Logic
         if eye_status == "CLOSED" or mouth_status == "YAWNING":
             counter += 1
             if counter >= CONSECUTIVE_FRAMES:
